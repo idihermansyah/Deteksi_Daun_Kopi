@@ -187,9 +187,9 @@ with tab_admin:
             col_a, col_b, col_c = st.columns([1, 3, 1])
             if os.path.exists(row["image_path"]):
                 col_a.image(row["image_path"], width=120)
-            col_b.markdown(f"**{row['disease_label'].replace('_', ' ')}**  
-Catatan: {row['notes'] or '-'}  
-*Validator: {row['contributor'] or '-'}*")
+            col_b.markdown(f"**{row['disease_label'].replace('_', ' ')}**")
+            col_b.markdown(f"Catatan: {row['notes'] or '-'}")
+            col_b.markdown(f"*Validator: {row['contributor'] or '-'}*")
             if col_c.button("Hapus", key=f"del_{row['id']}"):
                 conn = sqlite3.connect(DB_PATH)
                 conn.execute("DELETE FROM reference_leaf_images WHERE id = ?", (row["id"],))
@@ -214,3 +214,10 @@ with tab_info:
     - **Ambang Batas Keyakinan:** ≥ 70% (*reject option* untuk menghindari salah diagnosis di area *blank-spot*)
     - **Database Lokal:** SQLite (kompatibel dengan Room Database Android)
     """)
+
+    analysis_md_path = "ANALISIS_AKADEMIS_DAN_SOLUSI.md"
+    if os.path.exists(analysis_md_path):
+        st.divider()
+        with st.expander("📄 Lihat Laporan Analisis Akademis & Solusi (Jangka Pendek & Panjang)", expanded=True):
+            with open(analysis_md_path, "r", encoding="utf-8") as f_md:
+                st.markdown(f_md.read())
